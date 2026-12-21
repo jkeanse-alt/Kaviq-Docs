@@ -1,10 +1,38 @@
-# Simply Elytra Slot вЂ” Developer API
+# Simply Elytra Slot - Developer API
 
 **API contract:** v1.  
 **Package:** `studio.kaviq.simplyelytraslot.api`  
-**Initial implementation target:** Minecraft 26.4.1, Fabric. API availability on other versions/loaders must be confirmed by the release matrix.
+**Mod version:** 0.1.0
+**Supported Minecraft versions:** 26.1, 26.2, 26.3, 26.4, 26.4.1.
+**Supported loader:** Fabric.
+**Java:** 25 or newer.
 
 Simply Elytra Slot is a standalone gameplay mod with an embedded API. You do not need a separate accessories library. The API concerns only the dedicated elytra slot, not the ordinary chestplate slot.
+
+## Compatibility Matrix
+
+| Minecraft | Fabric | Forge | NeoForge | API |
+|---|---|---|---|---|
+| 26.4.1 | Supported | Planned | Planned | v1 |
+| 26.4 | Supported | Planned | Planned | v1 |
+| 26.3 | Supported | Planned | Planned | v1 |
+| 26.2 | Supported | Planned | Planned | v1 |
+| 26.1 | Supported | Planned | Planned | v1 |
+
+All listed Fabric targets have passed local builds,
+artifact verification, gameplay testing, and GitHub Actions CI.
+
+Dedicated server testing has been completed for 26.4.1.
+Other versions require additional server validation.
+
+Full API-specific testing across all targets is pending.
+
+Quick-move (Shift-click) is a known limitation on 26.3.
+
+Forge and NeoForge support is planned but not yet released.
+
+Always use the artifact matching your exact Minecraft
+version and mod loader.
 
 ## Dependency
 
@@ -18,7 +46,7 @@ dependencies {
 
 Install the same compatible mod in the development client and server at runtime. For optional integrations, check whether mod ID `simplyelytraslot` is loaded before loading classes that reference the API. Do not shade or bundle its classes into your mod.
 
-Maven coordinates and repository URLs will be added here after the artifacts are published. Do not assume unresolved coordinates are already available.
+A dedicated Maven repository is not currently available. Until official Maven coordinates are announced, use the local JAR dependency method described above.
 
 ## Import
 
