@@ -3,33 +3,34 @@
 **API contract:** v1.  
 **Package:** `studio.kaviq.simplyelytraslot.api`  
 **Mod version:** 0.1.0
-**Supported Minecraft versions:** 26.1, 26.2, 26.3, 26.4, 26.4.1.
-**Supported loader:** Fabric.
-**Java:** 25 or newer.
+**Supported Minecraft versions:** 1.20.1, 1.21.1, 26.1, 26.2, 26.3, 26.4, 26.4.1.
+**Supported loaders:** Fabric, Forge, NeoForge.
+**Java:** 17 (1.20.1), 21 (1.21.1), 25 (26.x).
 
 Simply Elytra Slot is a standalone gameplay mod with an embedded API. You do not need a separate accessories library. The API concerns only the dedicated elytra slot, not the ordinary chestplate slot.
 
 ## Compatibility Matrix
 
-| Minecraft | Fabric | Forge | NeoForge | API |
-|---|---|---|---|---|
-| 26.4.1 | Supported | Planned | Planned | v1 |
-| 26.4 | Supported | Planned | Planned | v1 |
-| 26.3 | Supported | Planned | Planned | v1 |
-| 26.2 | Supported | Planned | Planned | v1 |
-| 26.1 | Supported | Planned | Planned | v1 |
+| Minecraft | Fabric | Forge | NeoForge | Java | API |
+|---|---|---|---|---|---|
+| 1.20.1 | Supported | Supported | Supported | 17 | v1 |
+| 1.21.1 | Supported | Supported | Supported | 21 | v1 |
+| 26.1 | Supported | Supported | Supported | 25 | v1 |
+| 26.2 | Supported | Supported | Supported | 25 | v1 |
+| 26.3 | Supported | Supported | Supported | 25 | v1 |
+| 26.4 | Supported | Supported | Supported | 25 | v1 |
+| 26.4.1 | Supported | Supported | Supported | 25 | v1 |
 
-All listed Fabric targets have passed local builds,
-artifact verification, gameplay testing, and GitHub Actions CI.
+All 21 targets have passed local builds, artifact verification
+and development-client gameplay checks.
 
-Dedicated server testing has been completed for 26.4.1.
-Other versions require additional server validation.
+Dedicated server testing has been completed for Fabric 26.4.1.
+Additional dedicated-server and production runtime validation
+is pending for other targets.
 
-Full API-specific testing across all targets is pending.
+Full API-specific integration testing across all targets is pending.
 
-Quick-move (Shift-click) is a known limitation on 26.3.
-
-Forge and NeoForge support is planned but not yet released.
+Quick-move (Shift-click) is a known limitation on Fabric 26.3.
 
 Always use the artifact matching your exact Minecraft
 version and mod loader.
@@ -68,7 +69,7 @@ import studio.kaviq.simplyelytraslot.api.ElytraSlotApi;
 
 Use these methods on the player's owning game thread. Reads on the client reflect the last synchronized server state. The returned stack is a snapshot, not a live reference.
 
-Compatible items have the vanilla `GLIDER` component and a chest `EQUIPPABLE` component. Broken gliders are still permitted in the slot, but cannot glide until repaired. No custom flight or rendering integrations are promised for mods that do not use the vanilla components.
+On Minecraft 26.x, compatible items have the vanilla `GLIDER` component and a chest `EQUIPPABLE` component. On Minecraft 1.20.1 and 1.21.1, item eligibility is based on the legacy `ElytraItem` type. Broken gliders are still permitted in the slot, but cannot glide until repaired. No custom flight or rendering integrations are promised for mods that do not use the vanilla components.
 
 ### Equip a real item
 
